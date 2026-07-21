@@ -1,0 +1,26 @@
+# Частота чтения датчика. 100 мс достаточно для автоматизаций и почти не грузит CPU.
+poll_interval_ms = 100
+
+# Действие выполняется один раз, когда крышка непрерывно находится при угле <= 25°
+# в течение 700 мс. Повторное срабатывание возможно только после открытия выше 30°
+# (25° + hysteresis_deg) и нового закрытия.
+[[rule]]
+name = "almost-closed"
+max_angle = 25
+hold_ms = 700
+hysteresis_deg = 5
+program = "/usr/bin/osascript"
+args = [
+  "-e",
+  "display notification \"Крышка почти закрыта\" with title \"Archagent\"",
+]
+
+# Пример диапазона. Раскомментируйте и замените имя Shortcut своей командой.
+# [[rule]]
+# name = "presentation-angle"
+# min_angle = 80
+# max_angle = 100
+# hold_ms = 1000
+# hysteresis_deg = 4
+# program = "/usr/bin/shortcuts"
+# args = ["run", "Мой сценарий"]

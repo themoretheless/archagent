@@ -1,0 +1,67 @@
+[
+  {
+    "label": "Archagent: monitor",
+    "adapter": "CodeLLDB",
+    "request": "launch",
+    "program": "$ZED_WORKTREE_ROOT/target/debug/archagent",
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "args": ["monitor"],
+    "sourceLanguages": ["rust"],
+    "build": {
+      "command": "cargo",
+      "args": ["build"]
+    }
+  },
+  {
+    "label": "Archagent: кряхтение",
+    "adapter": "CodeLLDB",
+    "request": "launch",
+    "program": "$ZED_WORKTREE_ROOT/target/debug/archagent",
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "args": ["creak", "--sound", "groan"],
+    "sourceLanguages": ["rust"],
+    "build": {
+      "command": "cargo",
+      "args": ["build"]
+    }
+  },
+  {
+    "label": "Archagent: захлопывание ящика",
+    "adapter": "CodeLLDB",
+    "request": "launch",
+    "program": "$ZED_WORKTREE_ROOT/target/debug/archagent",
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "args": ["creak", "--sound", "drawer"],
+    "sourceLanguages": ["rust"],
+    "build": {
+      "command": "cargo",
+      "args": ["build"]
+    }
+  },
+  {
+    "label": "Archagent: яркость при закрытии",
+    "adapter": "CodeLLDB",
+    "request": "launch",
+    "program": "$ZED_WORKTREE_ROOT/target/debug/archagent",
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "args": ["dim"],
+    "sourceLanguages": ["rust"],
+    "build": {
+      "command": "cargo",
+      "args": ["build"]
+    }
+  },
+  {
+    "label": "Archagent: dry-run",
+    "adapter": "CodeLLDB",
+    "request": "launch",
+    "program": "$ZED_WORKTREE_ROOT/target/debug/archagent",
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "args": ["run", "archagent.example.toml", "--dry-run"],
+    "sourceLanguages": ["rust"],
+    "build": {
+      "command": "cargo",
+      "args": ["build"]
+    }
+  }
+]
