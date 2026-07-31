@@ -34,6 +34,7 @@ fn run_cli(args: Vec<String>) -> Result<(), String> {
         Some("monitor") => monitor(&args[1..]),
         Some("creak") => creak::run(&args[1..]),
         Some("dim") => dim::run(&args[1..]),
+        Some("brightness") => brightness::run(&args[1..]),
         Some("check") => check_config(&args[1..]),
         Some("run") => run_daemon(&args[1..]),
         Some(command) => Err(format!(
@@ -247,15 +248,17 @@ fn print_help() {
            monitor [--interval-ms N]     показывать угол в реальном времени\n  \
            creak [OPTIONS]               озвучивать движение крышки\n  \
            dim [OPTIONS]                 уменьшать яркость при закрытии\n  \
+           brightness TARGET ACTION      изменить яркость экрана или клавиатуры\n  \
            check [CONFIG]                проверить TOML-конфигурацию\n  \
            run [CONFIG] [--dry-run]      следить за углом и запускать действия\n\n\
          Для creak: --sound groan|drawer, --preview, --volume 0..1.\n\
          Для dim: --start-angle 90, --dark-angle 15, --min-brightness 0.08.\n\
+         Для brightness: screen get|set|up|down; keyboard set|up|down.\n\
          По умолчанию CONFIG — archagent.toml.",
         short_usage()
     );
 }
 
 fn short_usage() -> &'static str {
-    "Использование: archagent <angle|monitor|creak|dim|check|run|help>"
+    "Использование: archagent <angle|monitor|creak|dim|brightness|check|run|help>"
 }

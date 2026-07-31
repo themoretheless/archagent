@@ -29,6 +29,8 @@ cargo run -- creak --sound groan --preview
 cargo run -- creak --sound drawer --preview
 cargo run -- dim --dry-run
 cargo run -- dim
+cargo run -- brightness screen set 50
+cargo run -- brightness keyboard up
 ```
 
 Создайте рабочую конфигурацию из безопасного примера с уведомлением:
@@ -126,6 +128,17 @@ archagent creak [--sound groan|drawer] [--volume 0..1] [--interval-ms N]
 archagent creak [--sound groan|drawer] --preview
 archagent dim [--start-angle DEG] [--dark-angle DEG] [--min-brightness 0..1]
               [--fade-ms N] [--hysteresis-deg DEG] [--interval-ms N] [--dry-run]
+archagent brightness screen get
+archagent brightness screen set PERCENT
+archagent brightness screen up|down [PERCENT]
+archagent brightness keyboard set PERCENT
+archagent brightness keyboard up|down [STEPS]
 archagent check [CONFIG]
 archagent run [CONFIG] [--dry-run]
 ```
+
+Для экрана проценты задаются от 0 до 100; шаг `up`/`down` по умолчанию равен 10%.
+Для подсветки клавиатуры `set` задаёт абсолютное значение от 0 до 100 через системную
+службу CoreBrightness. Для `up`/`down` можно передать от 1 до 16 шагов (по умолчанию
+один); эти две относительные команды отправляют системные клавиши через System Events,
+поэтому при первом запуске macOS может запросить разрешение «Универсальный доступ».
